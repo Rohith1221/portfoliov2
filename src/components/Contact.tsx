@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { Check, Copy, Mail, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { profile } from '../data'
@@ -86,7 +86,7 @@ export default function Contact() {
   const [touched, setTouched] = useState(false)
   const [sent, setSent] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [shake, setShake] = useState(0)
+  const shake = useAnimationControls()
 
   const set = (k: keyof Fields) => (v: string) => {
     const next = { ...fields, [k]: v }
@@ -100,7 +100,7 @@ export default function Contact() {
     const errs = validate(fields)
     setErrors(errs)
     if (Object.keys(errs).length) {
-      setShake((s) => s + 1)
+      shake.start({ x: [0, -8, 8, -5, 5, 0], transition: { duration: 0.4 } })
       document.getElementById(Object.keys(errs)[0])?.focus()
       return
     }
@@ -171,11 +171,9 @@ export default function Contact() {
 
         <Reveal delay={0.1}>
           <motion.form
-            key={shake}
             noValidate
             onSubmit={onSubmit}
-            animate={shake ? { x: [0, -8, 8, -5, 5, 0] } : undefined}
-            transition={{ duration: 0.4 }}
+            animate={shake}
             className="glass space-y-4 rounded-3xl p-6 sm:p-8"
             aria-label="Contact form"
           >

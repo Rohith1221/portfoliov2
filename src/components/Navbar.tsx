@@ -60,7 +60,7 @@ export default function Navbar() {
       <nav
         aria-label="Primary"
         className={`mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-          scrolled || open ? 'glass mx-3 sm:mx-auto' : 'border border-transparent'
+          open ? 'glass mx-3 !bg-[#0d0f1a]/95' : scrolled ? 'glass mx-3 sm:mx-auto' : 'border border-transparent'
         }`}
       >
         <a href="#home" className="group flex items-center gap-2 font-display text-lg font-semibold text-white">
@@ -120,7 +120,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="glass mx-3 mt-2 rounded-2xl p-3 md:hidden"
+            className="glass mx-3 mt-2 rounded-2xl !bg-[#0d0f1a]/95 p-3 md:hidden"
           >
             <ul className="flex flex-col">
               {navItems.map((item, i) => (
