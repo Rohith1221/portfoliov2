@@ -120,7 +120,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="glass mx-3 mt-2 rounded-2xl !bg-[#0d0f1a]/95 p-3 md:hidden"
+            className="glass mx-3 mt-2 rounded-2xl !bg-[#0d0f1a] p-3 shadow-2xl md:hidden"
           >
             <ul className="flex flex-col">
               {navItems.map((item, i) => (
