@@ -34,7 +34,7 @@ export default function App() {
         <Blog />
         <Contact />
       </main>
-      <footer className="border-t border-white/5 py-10 text-center text-sm text-slate-500">
+      <footer className="border-t border-white/5 py-10 text-center text-sm text-slate-400">
         © {year} {profile.name}. Built with React, Tailwind &amp; Framer Motion.
       </footer>
     </MotionConfig>

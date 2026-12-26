@@ -35,7 +35,7 @@ export default function Experience() {
                   <article className="glass h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h4 className="font-semibold text-white">{t.name}</h4>
-                      <span className="text-xs text-slate-500">{t.period}</span>
+                      <span className="text-xs text-slate-400">{t.period}</span>
                     </div>
                     <ul className="mt-3 space-y-2">
                       {t.points.map((p) => (

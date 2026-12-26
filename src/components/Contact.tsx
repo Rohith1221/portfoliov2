@@ -191,7 +191,7 @@ export default function Contact() {
             </div>
             <Field id="message" label="Message" multiline value={fields.message} onChange={set('message')} error={errors.message} />
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <p className="text-xs text-slate-500">No tracking, no backend: it opens your mail app.</p>
+              <p className="text-xs text-slate-400">No tracking, no backend: it opens your mail app.</p>
               <motion.button
                 type="submit"
                 whileHover={{ scale: 1.03 }}

@@ -106,7 +106,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </a>
           ))}
           {project.links.length === 0 && (
-            <p className="text-sm text-slate-500">Internal project at {project.context}, so there’s no public demo or code.</p>
+            <p className="text-sm text-slate-400">Internal project at {project.context}, so there’s no public demo or code.</p>
           )}
         </div>
       </motion.div>
@@ -183,7 +183,7 @@ export default function Projects() {
                       {p.context}
                     </span>
                     <ArrowUpRight
-                      className="size-5 text-slate-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                      className="size-5 text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300"
                       aria-hidden="true"
                     />
                   </div>
@@ -197,7 +197,7 @@ export default function Projects() {
                       </li>
                     ))}
                     {p.stack.length > 4 && (
-                      <li className="rounded-md px-1 py-0.5 text-xs text-slate-500">+{p.stack.length - 4}</li>
+                      <li className="rounded-md px-1 py-0.5 text-xs text-slate-400">+{p.stack.length - 4}</li>
                     )}
                   </ul>
                 </motion.button>

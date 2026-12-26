@@ -70,10 +70,10 @@ function ProfileCard() {
         <span className="size-3 rounded-full bg-rose-400/80" />
         <span className="size-3 rounded-full bg-amber-300/80" />
         <span className="size-3 rounded-full bg-emerald-400/80" />
-        <span className="ml-3 text-xs text-slate-500">rohith.json</span>
+        <span className="ml-3 text-xs text-slate-400">rohith.json</span>
       </div>
       <pre className="whitespace-pre-wrap text-slate-300">
-        <span className="text-slate-500">{'{'}</span>
+        <span className="text-slate-400">{'{'}</span>
         {'\n  '}
         <span className="text-violet-300">"role"</span>: <span className="text-emerald-300">"Backend Engineer"</span>,
         {'\n  '}
@@ -89,7 +89,7 @@ function ProfileCard() {
         <span className="text-cyan-300">"Redis"</span>, <span className="text-cyan-300">"Docker"</span>,{' '}
         <span className="text-cyan-300">"Kubernetes"</span>, <span className="text-cyan-300">"ELK"</span>]
         {'\n'}
-        <span className="text-slate-500">{'}'}</span>
+        <span className="text-slate-400">{'}'}</span>
         <motion.span
           aria-hidden="true"
           className="ml-1 inline-block h-4 w-2 translate-y-0.5 bg-cyan-300"
