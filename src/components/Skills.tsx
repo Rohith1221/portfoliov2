@@ -46,12 +46,11 @@ export default function Skills() {
           return (
             <motion.article
               key={group.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, transform: 'translateY(30px)' }}
+              whileInView={{ opacity: 1, transform: 'translateY(0px)' }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: gi * 0.08 }}
-              whileHover={{ y: -6 }}
-              className={`glass group relative overflow-hidden rounded-3xl p-6 ${gi === 3 ? 'lg:col-span-2' : ''}`}
+              className={`glass group relative overflow-hidden rounded-3xl p-6 transition-[translate] duration-300 hover:-translate-y-1.5 ${gi === 3 ? 'lg:col-span-2' : ''}`}
             >
               <div
                 aria-hidden="true"
@@ -75,12 +74,11 @@ export default function Skills() {
                 {group.items.map((item, i) => (
                   <motion.li
                     key={item}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, transform: 'scale(0.8)' }}
+                    whileInView={{ opacity: 1, transform: 'scale(1)' }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 + i * 0.04 }}
-                    whileHover={{ scale: 1.08 }}
-                    className="rounded-full bg-white/5 px-3 py-1.5 text-sm text-slate-200 ring-1 ring-white/10 transition-colors hover:bg-white/10"
+                    className="rounded-full bg-white/5 px-3 py-1.5 text-sm text-slate-200 ring-1 ring-white/10 transition-[background-color,scale] hover:scale-[1.08] hover:bg-white/10"
                   >
                     {item}
                   </motion.li>

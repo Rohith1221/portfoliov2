@@ -14,6 +14,8 @@
     color: #e5e7eb;
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: 5rem;
+    /* Keeps the layout steady when the project modal locks scrolling. */
+    scrollbar-gutter: stable;
   }
   body {
     font-family: var(--font-sans);
@@ -38,9 +40,16 @@
   .glass {
     background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
     border: 1px solid rgb(255 255 255 / 0.09);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
     box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  /* Backdrop blur is costly per layer, so only small fixed chrome (the navbar) gets it. The build adds
+     the -webkit- prefix; writing both by hand makes the minifier keep only the prefixed one, which Chrome ignores. */
+  .glass-blur {
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+  /* Hidden under the modal scrim anyway, so skip the per-frame blur while a modal animates. */
+  .modal-open .glass-blur {
+    backdrop-filter: none;
   }
   .text-gradient {
     background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 35%, #22d3ee 100%);
@@ -54,6 +63,32 @@
     text-transform: uppercase;
     font-size: 0.75rem;
     color: var(--color-cyan-glow);
+  }
+}
+
+.bg-layer {
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--c) / var(--a)),
+    rgb(var(--c) / calc(var(--a) * 0.85)) 30%,
+    rgb(var(--c) / calc(var(--a) * 0.5)) 55%,
+    rgb(var(--c) / calc(var(--a) * 0.12)) 80%,
+    transparent
+  );
+  will-change: transform;
+  animation: glow-drift var(--dur) ease-in-out infinite;
+}
+
+@keyframes glow-drift {
+  50% {
+    transform: translate3d(var(--dx), var(--dy), 0);
   }
 }
 

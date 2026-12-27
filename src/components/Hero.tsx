@@ -5,8 +5,8 @@ import { heroStats, profile } from '../data'
 import { GithubIcon, LinkedinIcon } from './ui'
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: 0.12 * i, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } }),
+  hidden: { opacity: 0, transform: 'translateY(24px)' },
+  show: (i: number) => ({ opacity: 1, transform: 'translateY(0px)', transition: { delay: 0.12 * i, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } }),
 }
 
 function MagneticButton({ href, children, primary }: { href: string; children: ReactNode; primary?: boolean }) {
