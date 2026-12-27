@@ -10,8 +10,8 @@ export default function Experience() {
         {experience.map((job) => (
           <li key={job.org} className="relative pl-14 sm:pl-16">
             <motion.span
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
+              initial={{ transform: 'scale(0)' }}
+              whileInView={{ transform: 'scale(1)' }}
               viewport={{ once: true }}
               transition={{ type: 'spring', stiffness: 260, damping: 18 }}
               className="absolute left-0 top-0 grid size-9 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 shadow-lg shadow-violet-500/30 sm:size-11"
