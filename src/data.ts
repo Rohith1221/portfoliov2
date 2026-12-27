@@ -3,7 +3,6 @@ export const profile = {
   role: 'Software Development Engineer',
   company: 'Jio Platforms',
   location: 'Mumbai, India',
-  email: 'marganirohith2000@gmail.com',
   linkedin: 'https://www.linkedin.com/in/margani-rohith/',
   github: 'https://github.com/Rohith1221',
   summary:
