@@ -1,11 +1,14 @@
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
-import { Check, Copy, Mail, Send } from 'lucide-react'
+import { AlertCircle, Check, CircleCheck, Copy, Loader2, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { profile } from '../data'
 import { GithubIcon, LinkedinIcon, Reveal, Section } from './ui'
 
 type Fields = { name: string; email: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
+type Status = 'idle' | 'sending' | 'sent' | 'error'
+
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${profile.email}`
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -84,7 +87,8 @@ export default function Contact() {
   const [fields, setFields] = useState<Fields>({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const [honey, setHoney] = useState('')
   const [copied, setCopied] = useState(false)
   const shake = useAnimationControls()
 
@@ -92,10 +96,12 @@ export default function Contact() {
     const next = { ...fields, [k]: v }
     setFields(next)
     if (touched) setErrors(validate(next))
+    if (status === 'sent' || status === 'error') setStatus('idle')
   }
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    if (status === 'sending') return
     setTouched(true)
     const errs = validate(fields)
     setErrors(errs)
@@ -104,10 +110,30 @@ export default function Contact() {
       document.getElementById(Object.keys(errs)[0])?.focus()
       return
     }
-    const subject = encodeURIComponent(`Hello from ${fields.name.trim()}`)
-    const body = encodeURIComponent(`${fields.message.trim()}\n\n— ${fields.name.trim()} (${fields.email.trim()})`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setSent(true)
+    setStatus('sending')
+    try {
+      const res = await fetch(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: fields.name.trim(),
+          email: fields.email.trim(),
+          message: fields.message.trim(),
+          _subject: `Portfolio message from ${fields.name.trim()}`,
+          _replyto: fields.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honey,
+        }),
+      })
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean }
+      if (!res.ok || String(data.success) === 'false') throw new Error('Send failed')
+      setStatus('sent')
+      setFields({ name: '', email: '', message: '' })
+      setTouched(false)
+    } catch {
+      setStatus('error')
+    }
   }
 
   const copyEmail = async () => {
@@ -129,7 +155,7 @@ export default function Contact() {
           Let’s build something <span className="text-gradient">fast</span>.
         </>
       }
-      intro="Have a role, a project or a hard backend problem in mind? Send a note and your email app will open with it ready to go."
+      intro="Have a role, a project or a hard backend problem in mind? Send a note here and it lands straight in my inbox."
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
         <Reveal className="space-y-4">
@@ -190,20 +216,75 @@ export default function Contact() {
               />
             </div>
             <Field id="message" label="Message" multiline value={fields.message} onChange={set('message')} error={errors.message} />
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <p className="text-xs text-slate-400">No tracking, no backend: it opens your mail app.</p>
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+            <div className="flex flex-wrap items-center justify-end gap-4 pt-2">
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg shadow-violet-500/25"
+                disabled={status === 'sending'}
+                aria-busy={status === 'sending'}
+                whileHover={status === 'sending' ? undefined : { scale: 1.03 }}
+                whileTap={status === 'sending' ? undefined : { scale: 0.97 }}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg shadow-violet-500/25 disabled:cursor-wait disabled:opacity-80"
               >
-                {sent ? <Mail className="size-4" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
-                {sent ? 'Opened in your mail app' : 'Send message'}
+                {status === 'sending' ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                ) : status === 'sent' ? (
+                  <Check className="size-4" aria-hidden="true" />
+                ) : (
+                  <Send className="size-4" aria-hidden="true" />
+                )}
+                {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Sent' : 'Send message'}
               </motion.button>
             </div>
+            <AnimatePresence mode="wait">
+              {status === 'sent' && (
+                <motion.div
+                  key="sent"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  className="flex items-start gap-3 rounded-2xl bg-emerald-400/10 p-4 text-sm text-emerald-200 ring-1 ring-emerald-400/30"
+                >
+                  <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <p>Thanks! Your message is on its way. I’ll get back to you soon.</p>
+                </motion.div>
+              )}
+              {status === 'error' && (
+                <motion.div
+                  key="error"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  className="flex items-start gap-3 rounded-2xl bg-rose-400/10 p-4 text-sm text-rose-200 ring-1 ring-rose-400/30"
+                >
+                  <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <p>
+                    Something went wrong sending your message. Please try again, or email me at{' '}
+                    <a href={`mailto:${profile.email}`} className="break-all font-medium text-white underline underline-offset-2">
+                      {profile.email}
+                    </a>
+                    .
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
             <p className="sr-only" aria-live="polite">
-              {sent ? 'Your email app was opened with the message.' : ''}
+              {status === 'sending'
+                ? 'Sending your message.'
+                : status === 'sent'
+                  ? 'Your message was sent.'
+                  : status === 'error'
+                    ? 'Your message could not be sent.'
+                    : ''}
             </p>
           </motion.form>
         </Reveal>
