@@ -266,18 +266,3 @@ export const achievements: { text: string; link?: { label: string; href: string 
   { text: 'Selected among top 8 out of 156 participants in Internathon 6.0 by HarbourX (Nov 2021).' },
   { text: 'Secured rank 3,652 (240/300) in Code Kaze 2021; qualified Round 1 of TCS CodeVita Season 9 (2020).' },
 ]
-
-export const blogStubs = [
-  {
-    title: 'Semantic caching for LLM gateways',
-    blurb: 'Notes from building LLMShield: hashing prompts, cache hit ratios and where caching stops paying off.',
-  },
-  {
-    title: 'From 50 seconds to 3: tuning a p95',
-    blurb: 'Query plans, indexes and the observability that made the slow paths visible.',
-  },
-  {
-    title: 'RTSP to WebRTC without the drama',
-    blurb: 'Running MediaMTX in Docker and keeping camera streams alive across restarts.',
-  },
-]
