@@ -12,6 +12,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
     document.body.style.overflow = 'hidden'
+    document.documentElement.classList.add('modal-open')
     dialogRef.current?.querySelector<HTMLElement>('button')?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -30,6 +31,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
+      document.documentElement.classList.remove('modal-open')
       window.removeEventListener('keydown', onKey)
       previous?.focus()
     }

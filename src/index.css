@@ -47,6 +47,10 @@
   .glass-blur {
     backdrop-filter: blur(16px) saturate(140%);
   }
+  /* Hidden under the modal scrim anyway, so skip the per-frame blur while a modal animates. */
+  .modal-open .glass-blur {
+    backdrop-filter: none;
+  }
   .text-gradient {
     background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 35%, #22d3ee 100%);
     -webkit-background-clip: text;
