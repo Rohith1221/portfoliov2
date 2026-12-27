@@ -3,7 +3,6 @@ import About from './components/About'
 import Background from './components/Background'
 import Blog from './components/Blog'
 import Contact from './components/Contact'
-import CustomCursor from './components/CustomCursor'
 import Experience from './components/Experience'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
@@ -23,7 +22,6 @@ export default function App() {
         Skip to content
       </a>
       <Background />
-      <CustomCursor />
       <Navbar />
       <main id="main">
         <Hero />
