@@ -1,7 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import About from './components/About'
 import Background from './components/Background'
-import Blog from './components/Blog'
 import Contact from './components/Contact'
 import Experience from './components/Experience'
 import Hero from './components/Hero'
@@ -29,7 +28,6 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
-        <Blog />
         <Contact />
       </main>
       <footer className="border-t border-white/5 py-10 text-center text-sm text-slate-400">
