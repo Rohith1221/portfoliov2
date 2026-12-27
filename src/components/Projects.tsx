@@ -38,7 +38,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6">
       <motion.div
-        className="absolute inset-0 bg-[#05060a]/75"
+        className="absolute inset-0 bg-[#05060a]/80"
         onClick={onClose}
         aria-hidden="true"
         initial={{ opacity: 0 }}
